@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASIR — Learning Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0b0910;
+ --panel:#15121d;
+ --panel2:#1d1828;
+ --border:#30263e;
+ --purple:#a879ff;
+ --purple2:#7944d8;
+ --white:#f7f3ff;
+ --muted:#92899f;
+ --green:#57d6a0;
+ --red:#ff758c;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Vazirmatn,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;
+ height:500px;
+ background:#803bdc16;
+ filter:blur(100px);
+ top:-200px;
+ right:20%;
+ pointer-events:none;
+ z-index:-1;
+}
+
+button,input{font-family:inherit}
+
+button{cursor:pointer}
+
+.app{
+ display:flex;
+ min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ width:240px;
+ background:#100d17;
+ border-left:1px solid var(--border);
+ padding:27px 18px;
+ display:flex;
+ flex-direction:column;
+ position:fixed;
+ top:0;
+ right:0;
+ bottom:0;
+ z-index:10;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:45px;
+}
+
+.logo-icon{
+ width:45px;
+ height:45px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#bd91ff,#713bc7);
+ font-size:23px;
+ font-weight:900;
+ box-shadow:0 5px 25px #9a5cff55;
+}
+
+.logo h2{font-size:20px}
+.logo small{color:var(--muted);font-size:10px}
+
+.menu-title{
+ color:#70677d;
+ font-size:10px;
+ margin:0 12px 12px;
+}
+
+.menu{
+ display:grid;
+ gap:8px;
+}
+
+.menu a{
+ color:#a59caf;
+ text-decoration:none;
+ padding:12px;
+ border-radius:11px;
+ font-size:12px;
+ transition:.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+ color:white;
+ background:linear-gradient(100deg,#7544b633,#3b285044);
+ transform:translateX(-3px);
+}
+
+.menu a.active{
+ border-right:3px solid var(--purple);
+}
+
+.sidebar-bottom{
+ margin-top:auto;
+}
+
+.motivation{
+ background:linear-gradient(140deg,#332248,#191422);
+ border:1px solid #51386b;
+ border-radius:15px;
+ padding:16px;
+}
+
+.motivation strong{font-size:12px}
+.motivation p{
+ font-size:10px;
+ color:#b5a8c6;
+ line-height:2;
+ margin-top:8px;
+}
+
+/* MAIN */
+
+.main{
+ width:calc(100% - 240px);
+ margin-right:240px;
+ padding:32px;
+ max-width:1600px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:27px;
+ gap:15px;
+}
+
+.topbar h1{
+ font-size:24px;
+ margin-top:7px;
+}
+
+.topbar p{
+ font-size:11px;
+ color:var(--muted);
+}
+
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.xp-badge{
+ background:#241a32;
+ border:1px solid #4a3263;
+ padding:10px 15px;
+ border-radius:12px;
+ color:#d5b6ff;
+ font-size:12px;
+}
+
+/* HERO */
+
+.hero{
+ background:linear-gradient(110deg,#302044,#191522);
+ border:1px solid #4b3564;
+ border-radius:21px;
+ padding:30px;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:20px;
+ animation:fadeUp .7s ease both;
+}
+
+.hero:after{
+ content:"✦";
+ position:absolute;
+ left:10%;
+ top:15px;
+ font-size:120px;
+ color:#c69aff0c;
+ animation:float 6s ease-in-out infinite;
+}
+
+.hero-label{
+ color:#c5a1ff;
+ font-size:11px;
+}
+
+.hero h2{
+ font-size:27px;
+ margin:12px 0;
+}
+
+.hero p{
+ color:#b8adc7;
+ font-size:12px;
+ line-height:2;
+ max-width:550px;
+}
+
+.hero-tag{
+ display:inline-block;
+ margin-top:20px;
+ background:#593879;
+ border-radius:8px;
+ padding:8px 13px;
+ font-size:10px;
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin-bottom:20px;
+}
+
+.card{
+ background:linear-gradient(145deg,#1b1724,#14111a);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:19px;
+ transition:transform .35s ease,border-color .35s,box-shadow .35s;
+ animation:fadeUp .6s ease both;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#7952a7;
+ box-shadow:0 12px 35px #0005;
+}
+
+.stat-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.stat-icon{
+ width:30px;
+ height:30px;
+ border-radius:9px;
+ display:grid;
+ place-items:center;
+ background:#38254e;
+ color:#d1adff;
+}
+
+.stat-number{
+ font-size:26px;
+ font-weight:800;
+ margin:12px 0 3px;
+}
+
+.stat-bottom{
+ color:#82798f;
+ font-size:10px;
+}
+
+/* LAYOUT */
+
+.layout{
+ display:grid;
+ grid-template-columns:1.4fr 1fr;
+ gap:17px;
+ margin-bottom:18px;
+}
+
+.section-title{
+ font-size:16px;
+ margin-bottom:7px;
+}
+
+.section-desc{
+ font-size:10px;
+ color:var(--muted);
+ margin-bottom:20px;
+}
+
+/* PROGRESS */
+
+.progress{
+ height:8px;
+ background:#342b40;
+ border-radius:30px;
+ overflow:hidden;
+ margin:13px 0;
+}
+
+.progress-bar{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#7644d3,#c49bff);
+ border-radius:30px;
+ transition:width .7s cubic-bezier(.2,.8,.2,1);
+ box-shadow:0 0 12px #a879ff88;
+}
+
+.progress-info{
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:15px;
+}
+
+/* TASKS */
+
+.task{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ background:#211b2b;
+ border:1px solid #30283c;
+ border-radius:10px;
+ padding:12px;
+ margin-bottom:9px;
+ animation:fadeUp .3s ease both;
+ transition:.25s;
+}
+
+.task:hover{
+ border-color:#76509d;
+ background:#282035;
+}
+
+.task input{
+ width:17px;
+ height:17px;
+ accent-color:var(--purple);
+ cursor:pointer;
+}
+
+.task span{
+ flex:1;
+ font-size:11px;
+}
+
+.task.done span{
+ text-decoration:line-through;
+ color:#81788d;
+}
+
+.delete{
+ background:none;
+ border:none;
+ color:#91869e;
+ font-size:17px;
+ transition:.2s;
+}
+
+.delete:hover{color:var(--red);transform:scale(1.2)}
+
+.add-task{
+ display:flex;
+ gap:8px;
+ margin-top:14px;
+}
+
+.add-task input{
+ min-width:0;
+ flex:1;
+ background:#100e16;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:11px;
+ color:white;
+ outline:none;
+ transition:.3s;
+ font-size:11px;
+}
+
+.add-task input:focus{
+ border-color:var(--purple);
+ box-shadow:0 0 15px #a879ff22;
+}
+
+.primary{
+ background:linear-gradient(110deg,#a77aff,#7644d2);
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:10px 15px;
+ font-size:11px;
+ transition:.3s;
+}
+
+.primary:hover{
+ transform:translateY(-2px);
+ box-shadow:0 5px 20px #9a5cff55;
+}
+
+/* STUDY TIME */
+
+.focus{text-align:center}
+
+.study-circle{
+ width:165px;
+ height:165px;
+ border-radius:50%;
+ margin:22px auto;
+ display:grid;
+ place-items:center;
+ background:conic-gradient(var(--purple) 0deg,#342b40 0deg);
+ position:relative;
+ transition:background .5s ease;
+}
+
+.study-circle:before{
+ content:"";
+ position:absolute;
+ inset:10px;
+ background:#191520;
+ border-radius:50%;
+}
+
+.circle-content{
+ position:relative;
+ z-index:1;
+}
+
+.circle-content strong{
+ display:block;
+ font-size:32px;
+}
+
+.circle-content small{
+ color:var(--muted);
+ font-size:10px;
+}
+
+.study-buttons{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:17px;
+}
+
+.time-btn{
+ background:#30233e;
+ color:#d5b8ff;
+ border:1px solid #49345f;
+ border-radius:9px;
+ padding:9px 13px;
+ font-size:11px;
+ transition:.25s;
+}
+
+.time-btn:hover{
+ background:#7045a4;
+ color:white;
+ transform:translateY(-3px);
+}
+
+.time-btn.minus{
+ background:#35202b;
+ border-color:#653447;
+ color:#ff9caf;
+}
+
+.time-btn.minus:hover{
+ background:#9a4059;
+ color:white;
+}
+
+.study-note{
+ margin-top:17px;
+ background:#211b2b;
+ padding:11px;
+ border-radius:10px;
+ color:#b8a6ca;
+ font-size:10px;
+}
+
+/* ROADMAP */
+
+.roadmap-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#211b2b;
+ padding:12px;
+ border-radius:11px;
+ margin-bottom:9px;
+ transition:.3s;
+}
+
+.roadmap-item:hover{
+ transform:translateX(-4px);
+ background:#2b2039;
+}
+
+.roadmap-number{
+ width:32px;
+ height:32px;
+ background:#3a2850;
+ color:#d8b8ff;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+}
+
+.roadmap-item strong{
+ font-size:11px;
+}
+
+.roadmap-item small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:4px;
+}
+
+/* REVIEWS */
+
+.review-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ background:#211b2b;
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:9px;
+}
+
+.review-item span{font-size:11px}
+
+.review-item button{
+ background:#483064;
+ color:white;
+ border:0;
+ padding:7px 10px;
+ border-radius:7px;
+ font-size:9px;
+ transition:.2s;
+}
+
+.review-item button:hover{background:#8556be}
+.review-item button:disabled{opacity:.5;cursor:default}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:25px;
+ background:#30223e;
+ border:1px solid #a879ff;
+ color:white;
+ padding:13px 20px;
+ border-radius:12px;
+ font-size:12px;
+ opacity:0;
+ transform:translateY(25px);
+ pointer-events:none;
+ transition:.35s;
+ z-index:100;
+ box-shadow:0 10px 35px #0008;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777080;
+ font-size:10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-18px)}
+}
+
+@media(max-width:1050px){
+ .sidebar{width:200px}
+ .main{width:calc(100% - 200px);margin-right:200px;padding:22px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px){
+ .sidebar{
+  position:relative;
+  width:100%;
+  height:auto;
+  padding:15px;
+  border-left:0;
+  border-bottom:1px solid var(--border);
+ }
+ .menu,.menu-title,.sidebar-bottom{display:none}
+ .logo{margin:0}
+ .main{width:100%;margin:0;padding:20px 13px}
+ .layout{grid-template-columns:1fr}
+ .hero h2{font-size:21px}
+ .topbar h1{font-size:19px}
+}
+
+@media(max-width:420px){
+ .stats{gap:9px}
+ .stat-number{font-size:21px}
+ .card{padding:14px}
+ .hero{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+ <div class="logo">
+  <div class="logo-icon">م</div>
+  <div>
+   <h2>MASIR</h2>
+   <small>Learning Platform</small>
+  </div>
+ </div>
+
+ <div class="menu-title">فضای شخصی</div>
+
+ <nav class="menu">
+  <a class="active" href="#overview">▦ &nbsp; داشبورد</a>
+  <a href="#today">◷ &nbsp; برنامه امروز</a>
+  <a href="#roadmap">⌘ &nbsp; مسیر یادگیری</a>
+  <a href="#reviews">↻ &nbsp; مرور مطالب</a>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <div class="motivation">
+   <strong>✦ به مسیرت ادامه بده</strong>
+   <p>قرار نیست هر روز عالی باشی. فقط سعی کن هر روز کمی بهتر از دیروز باشی.</p>
+  </div>
+ </div>
+
+</aside>
+
+<main class="main" id="overview">
+
+<header class="topbar">
+ <div>
+  <p>YOUR PERSONAL LEARNING SPACE</p>
+  <h1>سلام، خوش اومدی! 👋</h1>
+ </div>
+
+ <div class="top-actions">
+  <div class="xp-badge">✦ <span id="xp">0</span> XP</div>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-label">✦ مسیر اختصاصی تو</div>
+ <h2>Build your future.</h2>
+ <p>
+  یادگیری برنامه‌نویسی یک مسابقه سرعت نیست.
+  با تمرین روزانه، مرور و استمرار، مهارت‌های واقعی بساز.
+ </p>
+ <span class="hero-tag">CURRENT TRACK: JAVASCRIPT DEVELOPMENT</span>
+</section>
+
+<section class="stats">
+
+ <div class="card">
+  <div class="stat-top">
+   <span>🔥 روزهای متوالی</span>
+   <span class="stat-icon">↗</span>
+  </div>
+  <div class="stat-number" id="streak">0</div>
+  <div class="stat-bottom">روز استمرار</div>
+ </div>
+
+ <div class="card">
+  <div class="stat-top">
+   <span>✦ امتیاز تجربه</span>
+   <span class="stat-icon">✧</span>
+  </div>
+  <div class="stat-number" id="score">0</div>
+  <div class="stat-bottom">XP کسب‌شده</div>
+ </div>
+
+ <div class="card">
+  <div class="stat-top">
+   <span>✓ فعالیت‌ها</span>
+   <span class="stat-icon">◈</span>
+  </div>
+  <div class="stat-number" id="completed">0</div>
+  <div class="stat-bottom">کار تکمیل‌شده</div>
+ </div>
+
+ <div class="card">
+  <div class="stat-top">
+   <span>♛ سطح فعلی</span>
+   <span class="stat-icon">♕</span>
+  </div>
+  <div class="stat-number" id="level">1</div>
+  <div class="stat-bottom" id="nextLevel">100 XP تا سطح بعدی</div>
+ </div>
+
+</section>
+
+<div class="layout">
+
+<section class="card" id="today">
+
+ <h3 class="section-title">◈ برنامه امروز</h3>
+ <p class="section-desc" id="date"></p>
+
+ <div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
+
+ <div class="progress-info" id="progressText">0% تکمیل شده</div>
+
+ <div id="tasks"></div>
+
+ <form class="add-task" id="taskForm">
+  <input id="taskInput" placeholder="فعالیت جدید..." required>
+  <button class="primary">+ افزودن</button>
+ </form>
+
+</section>
+
+<section class="card focus">
+
+ <h3 class="section-title">◉ مدیریت زمان مطالعه</h3>
+ <p class="section-desc">زمان یادگیری امروزت را مدیریت کن</p>
+
+ <div class="study-circle" id="studyCircle">
+  <div class="circle-content">
+   <strong id="minutesCount">0</strong>
+   <small>MINUTES</small>
+  </div>
+ </div>
+
+ <p class="section-desc">هدف روزانه: ۶۰ دقیقه</p>
+
+ <div class="study-buttons">
+  <button class="time-btn" onclick="changeMinutes(15)">+۱۵ دقیقه</button>
+  <button class="time-btn" onclick="changeMinutes(30)">+۳۰ دقیقه</button>
+  <button class="time-btn" onclick="changeMinutes(60)">+۶۰ دقیقه</button>
+ </div>
+
+ <div class="study-buttons">
+  <button class="time-btn minus" onclick="changeMinutes(-15)">−۱۵ دقیقه</button>
+  <button class="time-btn minus" onclick="changeMinutes(-30)">−۳۰ دقیقه</button>
+  <button class="time-btn minus" onclick="changeMinutes(-60)">−۶۰ دقیقه</button>
+ </div>
+
+ <div class="study-note">
+  ✦ هر ۱۵ دقیقه مطالعه = ۵ امتیاز
+ </div>
+
+</section>
+
+</div>
+
+<div class="layout">
+
+<section class="card" id="roadmap">
+
+ <h3 class="section-title">⌘ مسیر یادگیری JavaScript</h3>
+ <p class="section-desc">نقشه راه پیشنهادی برای تسلط بر جاوااسکریپت</p>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۱</div>
+  <div>
+   <strong>JavaScript Fundamentals</strong>
+   <small>متغیرها، داده‌ها، شرط‌ها و عملگرها</small>
+  </div>
+ </div>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۲</div>
+  <div>
+   <strong>Loops & Functions</strong>
+   <small>حلقه‌ها، توابع و Scope</small>
+  </div>
+ </div>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۳</div>
+  <div>
+   <strong>Arrays & Objects</strong>
+   <small>آرایه‌ها، آبجکت‌ها و متدها</small>
+  </div>
+ </div>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۴</div>
+  <div>
+   <strong>DOM & Events</strong>
+   <small>تعامل با صفحات وب</small>
+  </div>
+ </div>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۵</div>
+  <div>
+   <strong>Advanced JavaScript</strong>
+   <small>ES6، Async، Fetch و API</small>
+  </div>
+ </div>
+
+ <div class="roadmap-item">
+  <div class="roadmap-number">۶</div>
+  <div>
+   <strong>Final Project</strong>
+   <small>ساخت پروژه واقعی</small>
+  </div>
+ </div>
+
+</section>
+
+<section class="card" id="reviews">
+
+ <h3 class="section-title">↻ مرور مطالب</h3>
+ <p class="section-desc">مطالب قبلی را دوباره مرور کن</p>
+
+ <div id="reviewsList"></div>
+
+</section>
+
+</div>
+
+<footer>
+ MASIR — Designed for your growth ✦
+</footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// DATABASE
+
+const today = new Date().toLocaleDateString("en-CA");
+
+const initialTasks = [
+ {id:1,title:"آشنایی با JavaScript",done:false},
+ {id:2,title:"آماده‌سازی محیط کدنویسی",done:false},
+ {id:3,title:"یادگیری متغیرهای let و const",done:false},
+ {id:4,title:"حل سه تمرین عملی",done:false}
+];
+
+let data;
+
+try{
+ data=JSON.parse(localStorage.getItem("masirData")) || {};
+}catch{
+ data={};
+}
+
+data.xp=data.xp||0;
+data.streak=data.streak||0;
+data.lastDate=data.lastDate||"";
+data.minutes=data.minutes||{};
+data.tasks=data.tasks||{};
+data.reviews=data.reviews||[
+ {title:"مبانی HTML و CSS",done:false},
+ {title:"متغیرها و نوع داده‌ها",done:false},
+ {title:"شرط‌ها و عملگرها",done:false}
+];
+
+if(!data.tasks[today]){
+ data.tasks[today]=JSON.parse(JSON.stringify(initialTasks));
+}
+
+// SAVE
+
+function save(){
+ localStorage.setItem("masirData",JSON.stringify(data));
+}
+
+// TOAST
+
+let toastTimer;
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+
+ toast.innerText=message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2200);
+}
+
+// DATE AND STREAK
+
+function updateStreak(){
+
+ if(data.lastDate!==today){
+
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+
+  const yesterdayKey=yesterday.toLocaleDateString("en-CA");
+
+  data.streak=data.lastDate===yesterdayKey
+   ? data.streak+1
+   : 1;
+
+  data.lastDate=today;
+ }
+
+ document.getElementById("streak").innerText=data.streak;
+}
+
+// RENDER
+
+function render(){
+
+ const tasks=data.tasks[today];
+
+ const completed=tasks.filter(t=>t.done).length;
+
+ const percent=tasks.length
+  ? Math.round(completed/tasks.length*100)
+  : 0;
+
+ const minutes=data.minutes[today]||0;
+
+ const level=Math.floor(data.xp/100)+1;
+
+ document.getElementById("xp").innerText=data.xp;
+ document.getElementById("score").innerText=data.xp;
+ document.getElementById("completed").innerText=
+  Object.values(data.tasks).flat().filter(t=>t.done).length;
+
+ document.getElementById("level").innerText=level;
+
+ document.getElementById("nextLevel").innerText=
+  (level*100-data.xp)+" XP تا سطح بعدی";
+
+ document.getElementById("progressBar").style.width=
+  percent+"%";
+
+ document.getElementById("progressText").innerText=
+  percent+"% از برنامه امروز انجام شده است";
+
+ document.getElementById("minutesCount").innerText=minutes;
+
+ const degrees=Math.min(minutes/60,1)*360;
+
+ document.getElementById("studyCircle").style.background=
+  `conic-gradient(#a879ff ${degrees}deg,#342b40 ${degrees}deg)`;
+
+ document.getElementById("tasks").innerHTML=tasks.map(t=>`
+
+  <div class="task ${t.done?"done":""}">
+
+   <input type="checkbox"
+    ${t.done?"checked":""}
+    onchange="toggleTask(${t.id})">
+
+   <span>${escapeHTML(t.title)}</span>
+
+   <button class="delete"
+    onclick="deleteTask(${t.id})">×</button>
+
+  </div>
+
+ `).join("");
+
+ document.getElementById("reviewsList").innerHTML=
+  data.reviews.map((r,i)=>`
+
+   <div class="review-item">
+
+    <span>${escapeHTML(r.title)}</span>
+
+    <button
+     onclick="review(${i})"
+     ${r.done?"disabled":""}>
+
+     ${r.done?"✓ مرور شد":"مرور کردم"}
+
+    </button>
+
+   </div>
+
+  `).join("");
+
+ save();
+}
+
+// SAFE TEXT
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+// TASK MANAGEMENT
+
+function toggleTask(id){
+
+ const task=data.tasks[today].find(t=>t.id===id);
+
+ if(!task)return;
+
+ task.done=!task.done;
+
+ data.xp=Math.max(0,data.xp+(task.done?20:-20));
+
+ showToast(task.done?"۲۰ امتیاز دریافت کردی! ✦":"وضعیت فعالیت تغییر کرد");
+
+ render();
+}
+
+function deleteTask(id){
+
+ data.tasks[today]=data.tasks[today].filter(t=>t.id!==id);
+
+ render();
+
+ showToast("فعالیت حذف شد");
+}
+
+// ADD TASK
+
+document.getElementById("taskForm").addEventListener("submit",e=>{
+
+ e.preventDefault();
+
+ const input=document.getElementById("taskInput");
+
+ const title=input.value.trim();
+
+ if(!title)return;
+
+ data.tasks[today].push({
+  id:Date.now(),
+  title:title,
+  done:false
+ });
+
+ input.value="";
+
+ render();
+
+ showToast("فعالیت جدید اضافه شد");
+});
+
+// STUDY TIME: PLUS AND MINUS
+
+function changeMinutes(amount){
+
+ const current=data.minutes[today]||0;
+
+ const next=current+amount;
+
+ if(next<0){
+  showToast("زمان مطالعه نمی‌تواند منفی شود!");
+  return;
+ }
+
+ if(next===current)return;
+
+ // امتیاز هر ۱۵ دقیقه = ۵ XP
+ const oldPoints=Math.floor(current/15)*5;
+ const newPoints=Math.floor(next/15)*5;
+
+ const difference=newPoints-oldPoints;
+
+ data.minutes[today]=next;
+
+ data.xp=Math.max(0,data.xp+difference);
+
+ render();
+
+ if(amount>0){
+  showToast("زمان مطالعه ثبت شد! +"+difference+" XP");
+ }else{
+  showToast("زمان مطالعه اصلاح شد. "+difference+" XP");
+ }
+}
+
+// REVIEW
+
+function review(index){
+
+ const item=data.reviews[index];
+
+ if(!item||item.done)return;
+
+ item.done=true;
+
+ data.xp+=15;
+
+ render();
+
+ showToast("۱۵ امتیاز برای مرور دریافت کردی!");
+}
+
+// START
+
+document.getElementById("date").innerText=
+ new Intl.DateTimeFormat("fa-IR",{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ }).format(new Date());
+
+updateStreak();
+render();
+
+</script>
+
+</body>
+</html>
